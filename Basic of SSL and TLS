@@ -1,0 +1,39 @@
+Internet:
+	• The Internet is made up of many routers owned and maintained by different Internet Service Providers (ISPs).
+	• These routers pass data from one to another, creating a pathway between you (the user) and the server (who you’re communicating with).
+	• As your data travels through multiple routers, it moves across networks managed by different ISPs before reaching its final destination.
+	• When using regular HTTP, this data is transferred as plain text, which means anyone intercepting the traffic could potentially read sensitive information like passwords or bank details.
+How SSL and TLS Solve This Problem:
+	• SSL (Secure Sockets Layer) and TLS (Transport Layer Security) solve this issue by creating a secure, encrypted tunnel across the Internet.
+	• This ensures that the data exchanged between your computer and the destination server remains private and tamper-proof.
+	• Websites using SSL/TLS use HTTPS instead of HTTP to provide this encrypted communication.
+
+Beyond Websites:
+	• SSL/TLS doesn’t just secure websites—it also protects other types of data transmission, such as SSL VPNs, which provide secure remote connections to corporate networks.
+
+1. What Happens in SSL VPN / IPSec VPN
+Both SSL VPN and IPSec VPN encrypt your data before it leaves your machine, creating a secure tunnel through the Internet to your organization’s network.
+	• Encryption Point:
+The encryption starts on your local host (your laptop). GlobalProtect’s VPN client (Palo Alto Networks software) handles this.
+	• Decryption Point:
+The data is decrypted only at the VPN Gateway (in your case, the endpoint msci-remote.gpcloudservice.com).
+This means even though your packets travel across multiple ISPs (e.g., Airtel, Jio, etc.) and routers on the Internet, no one can see your real data — only the encrypted traffic.
+
+🌐 2. Flow of Data in Your Case
+Using your screenshot details:
+Step-by-Step Path
+	1. Your Host (Laptop)
+		○ Your GlobalProtect VPN client encrypts all outgoing data (using IPSec in your case, as shown in the screenshot).
+		○ The encryption uses strong ciphers like AES and authentication like SHA-2.
+	2. Internet / ISP Path
+		○ Encrypted packets (unreadable to anyone) travel through your local ISP to the VPN Gateway.
+		○ Each ISP router only sees:
+			§ Source: your public IP
+			§ Destination: VPN Gateway IP 66.159.204.202
+			§ Encrypted payload (cannot read content)
+	3. VPN Gateway (msci-remote.gpcloudservice.com)
+		○ The VPN Gateway decrypts your packets and forwards them inside MSCI’s internal network as if you were physically in the office.
+		○ This makes internal apps, drives, and services accessible securely.
+	4. Return Traffic
+		○ When the server responds, the VPN Gateway encrypts that response and sends it back through the same tunnel.
+		○ Your GlobalProtect client decrypts it locally for you to use.
